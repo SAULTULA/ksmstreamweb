@@ -13,7 +13,7 @@ const simplifiedFeatures = [
 ];
 
 const WA_MSG = encodeURIComponent(
-  'Hola KSM Servicios! Quiero consultar por la app RadioCelKSM (Versión Simplificada - USD 35 / $50.000 ARS) para emitir radio desde el celular.'
+  'Hola KSM Servicios! Quiero consultar por la app RadioCelKSM (Versión Simplificada - USD 25 / $30.000 ARS) para emitir radio desde el celular.'
 );
 
 export default function RadioCelKsmSection() {
@@ -79,12 +79,12 @@ export default function RadioCelKsmSection() {
               <div className={styles['radiocel__price-label']}>
                 <span className={styles['radiocel__price-badge']}>Licencia RadioCelKSM (Edición Estándar)</span>
                 <span className={styles['radiocel__price-sublabel']}>
-                  Pago único · Incluye 7 días de prueba gratis para evaluar en tu celular.
+                  Pago único · Incluye 6 horas de prueba gratis para evaluar en tu celular.
                 </span>
               </div>
               <div className={styles['radiocel__prices']}>
-                <span className={styles['radiocel__price-usd']}>USD 35</span>
-                <span className={styles['radiocel__price-ars']}>$50.000 ARS</span>
+                <span className={styles['radiocel__price-usd']}>USD 25</span>
+                <span className={styles['radiocel__price-ars']}>$30.000 ARS</span>
               </div>
             </div>
 
@@ -115,7 +115,7 @@ export default function RadioCelKsmSection() {
               className={styles['radiocel__cta']}
             >
               <MessageCircle size={18} />
-              <span>Solicitar Licencia (USD 35 / $50.000 ARS)</span>
+              <span>Solicitar Licencia (USD 25 / $30.000 ARS)</span>
             </a>
 
             <a
