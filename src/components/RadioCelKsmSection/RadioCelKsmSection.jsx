@@ -109,7 +109,7 @@ export default function RadioCelKsmSection() {
 
           <div className={styles['radiocel__actions']}>
             <a
-              href={`https://wa.me/5491166508379?text=${WA_MSG}`}
+              href={`https://wa.me/15558750145?text=${WA_MSG}`}
               target="_blank"
               rel="noopener noreferrer"
               className={styles['radiocel__cta']}
