@@ -96,19 +96,16 @@ export default function Terms() {
                 <h4 className={styles['terms__section-title']}>2. Modalidad de Contratación de Promociones y Planes</h4>
                 <ul className={styles['terms__bullets']}>
                   <li>
-                    <strong>Plan Mensual PWA ($15.000 ARS / mes):</strong> Abono mensual recurrente que brinda streaming HD SonicPanel y App Web PWA instalable en cualquier dispositivo (celulares Android/iOS, tablets y computadoras), sin contrato de permanencia obligatoria ni penalidades por cancelación.
+                    <strong>Plan Básico ($10.000 ARS / mes · 1er mes GRATIS):</strong> Abono mensual con streaming HD SonicPanel, reproductor web, soporte técnico y software para emitir desde PC, sin permanencia obligatoria.
                   </li>
                   <li>
-                    <strong>Promociones con 1 Año de Streaming:</strong> Las promociones anuales (Promo 1, Promo 2 y Promo 3) incluyen 12 meses de servicio de streaming (abono correspondiente a 10 meses con 2 meses adicionales 100% bonificados), desarrollo web bonificado, App Web PWA, subida, hosting y mantenimiento técnico durante el primer año.
+                    <strong>Plan Pro ($15.000 ARS / mes):</strong> Igual que el Plan Básico, sumando AutoDJ 24/7 y Reproductor Avanzado con App Web PWA instalable.
                   </li>
                   <li>
-                    <strong>Condición de Pago Promo 1 (Web Modular - $200.000 ARS):</strong> Se abona el <strong>70% al iniciar el proyecto</strong> y el resto al finalizar, contra la entrega formal de la URL real, el sitio web completo y el servidor de streaming 100% conectados y operativos.
+                    <strong>Promo Anual ($100.000 ARS pago único):</strong> Incluye 12 meses de servicio Plan Pro (pagás 10 meses + 2 meses 100% bonificados), con AutoDJ 24/7 y Reproductor Avanzado PWA.
                   </li>
                   <li>
-                    <strong>Condición de Pago Promo 2 (Web Básico):</strong> Se abona en un único pago al contado de $170.000 ARS al contratar.
-                  </li>
-                  <li>
-                    <strong>Modalidad Financiada (Promo 3):</strong> Se abona en doce (12) cuotas fijas mensuales de $50.000 ARS. La primera cuota se abona al momento de iniciar el proyecto y las subsiguientes vencen del 1 al 5 de cada mes calendario.
+                    <strong>Condición de Pago Promo Web Modular ($200.000 ARS):</strong> Se abona el <strong>70% al iniciar el proyecto</strong> y el resto al finalizar, contra la entrega formal de la URL real, el sitio web completo y el servidor de streaming 100% conectados y operativos.
                   </li>
                   <li>
                     <strong>Medios de Pago:</strong> Transferencia bancaria / CVU / CBU o tarjeta mediante pasarela Mercado Pago.

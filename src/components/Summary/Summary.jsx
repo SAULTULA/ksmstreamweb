@@ -22,28 +22,30 @@ export default function Summary() {
 
         <div className={styles['summary__grid']}>
           {/* Plan Mensual: Stream + App PWA */}
+          {/* Plan Básico $10.000 */}
           <div className={`${styles['summary__card']} ${styles['summary__card--monthly']}`}>
             <div className={styles['summary__card-header']}>
-              <h3 className={styles['summary__card-plan']}>Plan Mensual PWA</h3>
+              <h3 className={styles['summary__card-plan']}>Plan Básico</h3>
               <div className={`${styles['summary__card-icon']} ${styles['summary__card-icon--monthly']}`}>
                 <Smartphone size={20} />
               </div>
             </div>
             <hr className={styles['summary__card-divider']} />
             <div className={styles['summary__amount-row']}>
-              <span className={styles['summary__amount-label']}>Abono Mensual</span>
-              <span className={`${styles['summary__amount']} ${styles['summary__amount--monthly']}`}>$15.000 ARS</span>
-              <span className={styles['summary__amount-sub']}>Primer mes de servicio · Sin permanencia obligatoria</span>
+              <span className={styles['summary__amount-label']}>1er Mes GRATIS · Luego</span>
+              <span className={`${styles['summary__amount']} ${styles['summary__amount--monthly']}`}>$10.000 ARS</span>
+              <span className={styles['summary__amount-sub']}>Mensual · Reproductor, soporte y software de PC</span>
             </div>
             <hr className={styles['summary__card-divider']} />
             <p className={styles['summary__includes-label']}>Incluye:</p>
             <ul className={styles['summary__includes-list']}>
               {[
+                '1er mes GRATIS contratando hoy',
                 'Streaming HD SonicPanel mes a mes',
-                'App Web PWA instalable en cualquier dispositivo',
                 'Oyentes ilimitados y tráfico no medido',
-                'Reproductor web directo sin descargas',
-                'SSL Seguro y soporte técnico continuo',
+                'Reproductor web directo + SSL Seguro',
+                'Software necesario para emitir desde PC',
+                'Soporte para poner a funcionar la radio',
               ].map((item, i) => (
                 <li key={i} className={styles['summary__includes-item']}>
                   <span className={styles['summary__includes-dot']} />
@@ -53,30 +55,29 @@ export default function Summary() {
             </ul>
           </div>
 
-          {/* Promo 2: Web Básico */}
+          {/* Plan Pro $15.000 */}
           <div className={styles['summary__card']}>
             <div className={styles['summary__card-header']}>
-              <h3 className={styles['summary__card-plan']}>Promo 2: Básico</h3>
+              <h3 className={styles['summary__card-plan']}>Plan Pro</h3>
               <div className={`${styles['summary__card-icon']} ${styles['summary__card-icon--basic']}`}>
                 <DollarSign size={20} />
               </div>
             </div>
             <hr className={styles['summary__card-divider']} />
             <div className={styles['summary__amount-row']}>
-              <span className={styles['summary__amount-label']}>Pago Único Contado</span>
-              <span className={styles['summary__amount']}>$170.000 ARS</span>
-              <span className={styles['summary__amount-sub']}>1 año completo de streaming + web básica + PWA</span>
+              <span className={styles['summary__amount-label']}>Abono Mensual</span>
+              <span className={styles['summary__amount']}>$15.000 ARS</span>
+              <span className={styles['summary__amount-sub']}>Igual que el Básico + AutoDJ 24/7 y Reproductor Avanzado</span>
             </div>
             <hr className={styles['summary__card-divider']} />
             <p className={styles['summary__includes-label']}>Incluye:</p>
             <ul className={styles['summary__includes-list']}>
               {[
-                '1 año de streaming HD (10m + 2m gratis)',
-                'Configuración del servidor SonicPanel',
-                'Desarrollo web básico con reproductor',
-                'App Web PWA instalable gratis',
-                'Dominio por cuenta del cliente (delegación técnica incluida)',
-                'Hosting y mantenimiento del 1er año',
+                'Todo lo del Plan Básico ($10.000)',
+                'AutoDJ 24/7 para radio automática',
+                'Reproductor Avanzado + App Web PWA instalable',
+                'Oyentes ilimitados + Estadísticas en vivo',
+                'SSL Seguro y soporte técnico continuo',
               ].map((item, i) => (
                 <li key={i} className={styles['summary__includes-item']}>
                   <span className={`${styles['summary__includes-dot']} ${styles['summary__includes-dot--cyan']}`} />
@@ -86,70 +87,31 @@ export default function Summary() {
             </ul>
           </div>
 
-          {/* Promo 1: Web Modular Contado */}
+          {/* Promo Anual $100.000 */}
           <div className={`${styles['summary__card']} ${styles['summary__card--pro']}`}>
             <div className={styles['summary__card-header']}>
-              <h3 className={styles['summary__card-plan']}>Promo 1: Modular</h3>
+              <h3 className={styles['summary__card-plan']}>Promo Anual</h3>
               <div className={`${styles['summary__card-icon']} ${styles['summary__card-icon--pro']}`}>
                 <Star size={20} />
               </div>
             </div>
             <hr className={styles['summary__card-divider']} />
             <div className={styles['summary__amount-row']}>
-              <span className={styles['summary__amount-label']}>Inversión Total Contado</span>
-              <span className={`${styles['summary__amount']} ${styles['summary__amount--pro']}`}>$200.000 ARS</span>
-              <span className={styles['summary__amount-sub']}>1 año completo de stream + web a medida (70% al iniciar y resto al entregar)</span>
+              <span className={styles['summary__amount-label']}>Pago Único Anual</span>
+              <span className={`${styles['summary__amount']} ${styles['summary__amount--pro']}`}>$100.000 ARS</span>
+              <span className={styles['summary__amount-sub']}>Lo mismo que el Plan Pro con 2 meses gratis</span>
             </div>
             <hr className={styles['summary__card-divider']} />
             <p className={styles['summary__includes-label']}>Incluye:</p>
             <ul className={styles['summary__includes-list']}>
               {[
-                'Se abona 70% al iniciar y el resto al finalizar con URL real conectada',
-                '1 año de streaming HD (10m + 2m gratis)',
-                'Desarrollo web personalizado a medida',
-                'App Web PWA instalable gratis',
-                'Dominio por cuenta del cliente (delegación técnica incluida)',
-                'Botón WhatsApp y enlaces a redes',
-                'Hosting y mantenimiento del 1er año',
-                'Arquitectura modular (admite módulos)',
-                'Al 2° año: Stream ajustado + $50k mant.',
+                '1 año completo de Plan Pro (10m + 2m gratis)',
+                'AutoDJ 24/7 + Reproductor Avanzado + PWA',
+                'Configuración del servidor SonicPanel',
+                'Software de PC y soporte incluidos',
               ].map((item, i) => (
                 <li key={i} className={styles['summary__includes-item']}>
                   <span className={`${styles['summary__includes-dot']} ${styles['summary__includes-dot--cyan']}`} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Promo 3: Web Modular Financiada */}
-          <div className={`${styles['summary__card']} ${styles['summary__card--financed']}`}>
-            <div className={styles['summary__card-header']}>
-              <h3 className={styles['summary__card-plan']}>Promo 3: Financiada</h3>
-              <div className={`${styles['summary__card-icon']} ${styles['summary__card-icon--financed']}`}>
-                <Calendar size={20} />
-              </div>
-            </div>
-            <hr className={styles['summary__card-divider']} />
-            <div className={styles['summary__amount-row']}>
-              <span className={styles['summary__amount-label']}>1ra Cuota al Iniciar</span>
-              <span className={`${styles['summary__amount']} ${styles['summary__amount--purple']}`}>$50.000 ARS</span>
-              <span className={styles['summary__amount-sub']}>Plan financiado en 12 cuotas fijas de $50.000 / mes</span>
-            </div>
-            <hr className={styles['summary__card-divider']} />
-            <p className={styles['summary__includes-label']}>Incluye:</p>
-            <ul className={styles['summary__includes-list']}>
-              {[
-                'Todo lo incluido en la Promo 1 Modular',
-                'Inicia el proyecto con la 1ra cuota ($50.000)',
-                '1 año de streaming HD (10m + 2m gratis)',
-                'Dominio a nombre de KSM hasta abonar cuota 12 (luego a tu nombre)',
-                'Hosting y mantenimiento anual incluido',
-                'Módulos opcionales en 1 pago (no financiables)',
-                'Al 2° año: Stream ajustado + $50k mant.',
-              ].map((item, i) => (
-                <li key={i} className={styles['summary__includes-item']}>
-                  <span className={`${styles['summary__includes-dot']} ${styles['summary__includes-dot--purple']}`} />
                   {item}
                 </li>
               ))}

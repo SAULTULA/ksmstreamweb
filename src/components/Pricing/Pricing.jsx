@@ -2,31 +2,32 @@ import React from 'react';
 import { CheckCircle2, Zap, Star, MessageCircle, ArrowRight, Layers, Sparkles, Calendar, PlusCircle, RefreshCw, Smartphone } from 'lucide-react';
 import styles from './Pricing.module.css';
 
-const PLAN_MENSUAL_FEATURES = [
-  { text: 'Abono Mensual Mes a Mes (Sin permanencia obligatoria)', ok: true, highlight: true },
-  { text: 'App Web PWA instalable en cualquier dispositivo (Android, iOS, PC, Tablet)', ok: true, highlight: true },
+const PLAN_BASICO_FEATURES = [
+  { text: '🔥 1er mes GRATIS contratando hoy (desde el Mes 2: $10.000 ARS/mes)', ok: true, highlight: true },
   { text: 'Servidor Icecast / Shoutcast SonicPanel HD', ok: true },
-  { text: 'Oyentes Simultáneos Ilimitados', ok: true },
-  { text: 'Tráfico de datos mensual no medido', ok: true },
-  { text: 'Reproductor web directo siempre disponible', ok: true },
-  { text: 'Certificado SSL Seguro (HTTPS)', ok: true },
-  { text: 'Estadísticas Gráficas de oyentes en tiempo real', ok: true },
-  { text: 'Soporte técnico y asistencia de configuración', ok: true },
+  { text: 'Oyentes Simultáneos Ilimitados + Tráfico no medido', ok: true },
+  { text: 'Reproductor web directo + Certificado SSL (HTTPS)', ok: true },
+  { text: 'Software necesario para emitir desde PC incluido', ok: true },
+  { text: 'Soporte técnico para poner a funcionar tu radio', ok: true },
+  { text: 'Opción de sumar RadioCelKSM para emitir desde el celular', ok: true },
 ];
 
-const PROMO2_FEATURES = [
+const PLAN_PRO_FEATURES = [
+  { text: 'Todo lo incluido en el Plan Básico ($10.000)', ok: true, highlight: true },
+  { text: 'AutoDJ 24/7 para programar música automática sin PC encendida', ok: true, highlight: true },
+  { text: 'Reproductor Avanzado + App Web PWA instalable (Android, iOS, PC)', ok: true, highlight: true },
+  { text: 'Servidor Icecast / Shoutcast SonicPanel HD + SSL (HTTPS)', ok: true },
+  { text: 'Oyentes Simultáneos Ilimitados + Estadísticas en tiempo real', ok: true },
+  { text: 'Soporte técnico y software para emitir desde PC incluidos', ok: true },
+];
+
+const PROMO_ANUAL_FEATURES = [
+  { text: 'Exactamente lo mismo que el Plan Pro ($15.000/mes)', ok: true, highlight: true },
   { text: '1 Año de Streaming HD (Pagás 10 meses + 2 meses GRATIS)', ok: true, highlight: true },
-  { text: 'Servidor Icecast / Shoutcast SonicPanel', ok: true },
-  { text: 'Oyentes Simultáneos Ilimitados', ok: true },
-  { text: 'Desarrollo Web Básico con Reproductor GRATIS', ok: true },
-  { text: 'App Web PWA instalable GRATIS', ok: true },
-  { text: 'Dominio por cuenta del cliente (nosotros lo delegamos y vinculamos)', ok: true },
-  { text: 'Accesos directos a redes sociales', ok: true },
-  { text: 'Subida y Hosting incluido', ok: true },
-  { text: 'Mantenimiento técnico del primer año incluido', ok: true },
-  { text: 'Estadísticas Gráficas en tiempo real', ok: true },
-  { text: 'SSL Seguro (HTTPS)', ok: true },
-  { text: 'Web fija (no ampliable con módulos posteriores)', ok: true, note: true },
+  { text: 'AutoDJ 24/7 + Reproductor Avanzado + App Web PWA instalable', ok: true, highlight: true },
+  { text: 'Servidor Icecast / Shoutcast SonicPanel HD + SSL (HTTPS)', ok: true },
+  { text: 'Oyentes Simultáneos Ilimitados + Estadísticas en tiempo real', ok: true },
+  { text: 'Soporte técnico y software para emitir desde PC incluidos', ok: true },
 ];
 
 const PROMO1_FEATURES = [
@@ -41,20 +42,6 @@ const PROMO1_FEATURES = [
   { text: 'Subida y Hosting incluido', ok: true },
   { text: 'Mantenimiento técnico del primer año incluido', ok: true },
   { text: 'Estructura Web Modular (permite módulos opcionales)', ok: true, highlight: true },
-  { text: 'Renovación al 2° año: Stream ajustado + $50.000 mantenimiento', ok: true, highlight: true },
-  { text: 'Estadísticas Gráficas en tiempo real + SSL', ok: true },
-];
-
-const PROMO3_FEATURES = [
-  { text: 'Todo lo incluido en la Promo 1 Modular', ok: true, highlight: true },
-  { text: '1 Año de Streaming HD (10 meses + 2 meses GRATIS)', ok: true },
-  { text: 'Desarrollo Web Personalizado GRATIS + App PWA', ok: true },
-  { text: 'Dominio a nombre de KSM hasta cancelar cuota 12 (luego se transfiere a tu nombre)', ok: true, highlight: true },
-  { text: 'Botón directo de WhatsApp y enlaces a redes', ok: true },
-  { text: 'Subida, Hosting y Mantenimiento del 1er año', ok: true },
-  { text: 'Financiación en 12 cuotas fijas de $50.000', ok: true, highlight: true },
-  { text: '1ra cuota de $50.000 al iniciar el proyecto', ok: true },
-  { text: 'Módulos opcionales en un solo pago (no se financian en cuotas)', ok: true, highlight: true },
   { text: 'Renovación al 2° año: Stream ajustado + $50.000 mantenimiento', ok: true, highlight: true },
   { text: 'Estadísticas Gráficas en tiempo real + SSL', ok: true },
 ];
@@ -80,10 +67,10 @@ const OPTIONAL_MODULES = [
   },
 ];
 
-const WA_MSG_MENSUAL = encodeURIComponent('Hola KSM Servicios! Quiero contratar el Plan Mensual de Streaming con App Web PWA instalable en cualquier dispositivo por $15.000 ARS al mes. ¿Me pueden asesorar?');
+const WA_MSG_BASICO = encodeURIComponent('Hola KSM Servicios! Quiero contratar el Plan Básico de Streaming ($10.000/mes con 1er mes GRATIS). ¿Me pueden asesorar?');
+const WA_MSG_PRO = encodeURIComponent('Hola KSM Servicios! Quiero contratar el Plan Pro de Streaming ($15.000/mes con AutoDJ y Reproductor Avanzado). ¿Me pueden asesorar?');
+const WA_MSG_ANUAL = encodeURIComponent('Hola KSM Servicios! Quiero contratar la Promo Anual de Streaming ($100.000 ARS - Plan Pro completo con 2 meses gratis). ¿Me pueden asesorar?');
 const WA_MSG_PROMO1 = encodeURIComponent('Hola KSM Servicios! Quiero contratar la Promo 1: Web Modular Personalizada ($200.000 ARS - 70% al iniciar y resto contra entrega con URL real). ¿Me pueden asesorar?');
-const WA_MSG_PROMO2 = encodeURIComponent('Hola KSM Servicios! Quiero contratar la Promo 2: Web Básico + PWA al Contado ($170.000 ARS). ¿Me pueden asesorar?');
-const WA_MSG_PROMO3 = encodeURIComponent('Hola KSM Servicios! Quiero contratar la Promo 3: Web Modular Financiada en 12 cuotas de $50.000 ARS. ¿Me pueden asesorar?');
 const WA_BASE = 'https://wa.me/5491166508379?text=';
 
 export default function Pricing() {
@@ -106,34 +93,34 @@ export default function Pricing() {
 
         {/* ===== CARDS GRID ===== */}
         <div className={styles['pricing__grid']}>
-          {/* ===== PLAN MENSUAL: PWA UNIVERSAL ===== */}
+          {/* ===== PLAN BÁSICO: $10.000/MES ===== */}
           <article className={`${styles['pricing__card']} ${styles['pricing__card--monthly']}`}>
             <div className={styles['pricing__plan-badge--monthly']}>
-              <Smartphone size={12} />
-              <span>Abono Mensual</span>
+              <Zap size={12} />
+              <span>1er Mes Gratis</span>
             </div>
 
             <div>
               <p className={`${styles['pricing__plan-name']} ${styles['pricing__plan-name--monthly']}`}>
-                Plan Mensual: Stream + App PWA
+                Plan Básico Streaming
               </p>
               <p className={styles['pricing__plan-desc']}>
-                Emisión mes a mes sin contratos largos, con App Web PWA instalable en cualquier dispositivo.
+                1er mes GRATIS contratando hoy. Incluye reproductor web, soporte y software para emitir desde PC.
               </p>
             </div>
 
             <div className={styles['pricing__price-block']}>
-              <p className={styles['pricing__first-payment-label']}>Abono Mensual Recurrente</p>
+              <p className={styles['pricing__first-payment-label']}>Desde el Mes 2</p>
               <div className={styles['pricing__first-payment-amount']}>
                 <span className={styles['pricing__currency']}>$</span>
-                <span className={styles['pricing__amount']}>15.000</span>
+                <span className={styles['pricing__amount']}>10.000</span>
               </div>
-              <p className={styles['pricing__period']}>ARS / mes · Sin permanencia obligatoria</p>
-              <p className={styles['pricing__monthly-note']}>📱 App Web PWA instalable en celulares, tablets y computadoras</p>
+              <p className={styles['pricing__period']}>ARS / mes · 1er mes bonificado $0</p>
+              <p className={styles['pricing__monthly-note']}>🎙️ Software PC incluido · Opción de sumar RadioCelKSM</p>
             </div>
 
             <ul className={styles['pricing__feature-list']}>
-              {PLAN_MENSUAL_FEATURES.map((f, i) => (
+              {PLAN_BASICO_FEATURES.map((f, i) => (
                 <li key={i} className={`${styles['pricing__feature-item']} ${f.highlight ? styles['pricing__feature-item--highlight'] : ''}`}>
                   <CheckCircle2 size={16} className={styles['pricing__feature-icon']} />
                   <span>{f.text}</span>
@@ -142,41 +129,42 @@ export default function Pricing() {
             </ul>
 
             <a
-              href={`${WA_BASE}${WA_MSG_MENSUAL}`}
+              href={`${WA_BASE}${WA_MSG_BASICO}`}
               target="_blank"
               rel="noopener noreferrer"
               className={`${styles['pricing__cta']} ${styles['pricing__cta--monthly']}`}
             >
               <MessageCircle size={17} />
-              <span>Contratar Plan Mensual ($15.000)</span>
+              <span>Contratar Plan Básico ($10.000)</span>
             </a>
           </article>
 
-          {/* ===== PROMO 2: WEB BÁSICO ===== */}
+          {/* ===== PLAN PRO: $15.000/MES ===== */}
           <article className={styles['pricing__card']}>
             <div className={styles['pricing__plan-badge']}>
-              <span>Plan Esencial Contado</span>
+              <Smartphone size={12} />
+              <span>AutoDJ + Repro Avanzado</span>
             </div>
 
             <div>
-              <p className={styles['pricing__plan-name']}>Promo 2: Web Básico + PWA</p>
+              <p className={styles['pricing__plan-name']}>Plan Pro Streaming</p>
               <p className={styles['pricing__plan-desc']}>
-                Para radios que buscan reproductor web directo y presencia online rápida sin complicaciones.
+                Igual que el Plan Básico, sumando AutoDJ 24/7 y Reproductor Avanzado con App Web PWA.
               </p>
             </div>
 
             <div className={styles['pricing__price-block']}>
-              <p className={styles['pricing__first-payment-label']}>Pago Único Contado</p>
+              <p className={styles['pricing__first-payment-label']}>Abono Mensual</p>
               <div className={styles['pricing__first-payment-amount']}>
                 <span className={styles['pricing__currency']}>$</span>
-                <span className={styles['pricing__amount']}>170.000</span>
+                <span className={styles['pricing__amount']}>15.000</span>
               </div>
-              <p className={styles['pricing__period']}>ARS · 1 año completo de stream + web + hosting</p>
-              <p className={styles['pricing__monthly-note']}>🎁 Incluye 2 meses de streaming 100% bonificados</p>
+              <p className={styles['pricing__period']}>ARS / mes · Sin permanencia obligatoria</p>
+              <p className={styles['pricing__monthly-note']}>🤖 Incluye AutoDJ 24/7 y Reproductor Avanzado PWA</p>
             </div>
 
             <ul className={styles['pricing__feature-list']}>
-              {PROMO2_FEATURES.map((f, i) => (
+              {PLAN_PRO_FEATURES.map((f, i) => (
                 <li key={i} className={`${styles['pricing__feature-item']} ${f.highlight ? styles['pricing__feature-item--highlight'] : ''}`}>
                   <CheckCircle2 size={16} className={styles['pricing__feature-icon']} />
                   <span>{f.text}</span>
@@ -185,29 +173,75 @@ export default function Pricing() {
             </ul>
 
             <a
-              href={`${WA_BASE}${WA_MSG_PROMO2}`}
+              href={`${WA_BASE}${WA_MSG_PRO}`}
               target="_blank"
               rel="noopener noreferrer"
               className={`${styles['pricing__cta']} ${styles['pricing__cta--basic']}`}
             >
               <MessageCircle size={17} />
-              <span>Contratar Promo 2 ($170.000)</span>
+              <span>Contratar Plan Pro ($15.000)</span>
+            </a>
+          </article>
+
+          {/* ===== PROMO ANUAL: $100.000/AÑO ===== */}
+          <article className={`${styles['pricing__card']} ${styles['pricing__card--pro']}`}>
+            <div className={styles['pricing__recommended-badge']}>
+              <Star size={12} fill="currentColor" />
+              <span>2 Meses Gratis · Anual</span>
+            </div>
+
+            <div>
+              <p className={`${styles['pricing__plan-name']} ${styles['pricing__plan-name--pro']}`}>
+                Promo Anual (Plan Pro)
+              </p>
+              <p className={styles['pricing__plan-desc']}>
+                Exactamente lo mismo que el Plan Pro ($15.000/mes), con 2 meses gratis en pago único anual.
+              </p>
+            </div>
+
+            <div className={styles['pricing__price-block']}>
+              <p className={styles['pricing__first-payment-label']}>Pago Único Anual</p>
+              <div className={styles['pricing__first-payment-amount']}>
+                <span className={styles['pricing__currency']}>$</span>
+                <span className={styles['pricing__amount']}>100.000</span>
+              </div>
+              <p className={styles['pricing__period']}>ARS · 1 año completo (10 meses + 2 meses gratis)</p>
+              <p className={styles['pricing__monthly-note']}>🎁 Incluye AutoDJ 24/7 + Reproductor Avanzado + App PWA</p>
+            </div>
+
+            <ul className={styles['pricing__feature-list']}>
+              {PROMO_ANUAL_FEATURES.map((f, i) => (
+                <li key={i} className={`${styles['pricing__feature-item']} ${f.highlight ? styles['pricing__feature-item--highlight'] : ''}`}>
+                  <CheckCircle2 size={16} className={styles['pricing__feature-icon']} />
+                  <span>{f.text}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={`${WA_BASE}${WA_MSG_ANUAL}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles['pricing__cta']} ${styles['pricing__cta--pro']}`}
+            >
+              <ArrowRight size={17} />
+              <span>Contratar Promo Anual ($100.000)</span>
             </a>
           </article>
 
           {/* ===== PROMO 1: WEB MODULAR PERSONALIZADA ===== */}
           <article className={`${styles['pricing__card']} ${styles['pricing__card--pro']}`}>
             <div className={styles['pricing__recommended-badge']}>
-              <Star size={12} fill="currentColor" />
-              <span>Más Elegido · Contado</span>
+              <Sparkles size={12} />
+              <span>Web + Stream · Contado</span>
             </div>
 
             <div>
               <p className={`${styles['pricing__plan-name']} ${styles['pricing__plan-name--pro']}`}>
-                Promo 1: Web Modular Personalizada
+                Promo Web Modular Personalizada
               </p>
               <p className={styles['pricing__plan-desc']}>
-                Diseño a medida con identidad propia, adaptable y listo para sumar módulos avanzados.
+                Diseño web a medida con identidad propia + 1 año de stream, listo para sumar módulos avanzados.
               </p>
             </div>
 
@@ -237,52 +271,7 @@ export default function Pricing() {
               className={`${styles['pricing__cta']} ${styles['pricing__cta--pro']}`}
             >
               <ArrowRight size={17} />
-              <span>Contratar Promo 1 ($200.000)</span>
-            </a>
-          </article>
-
-          {/* ===== PROMO 3: WEB MODULAR FINANCIADA ===== */}
-          <article className={`${styles['pricing__card']} ${styles['pricing__card--financed']}`}>
-            <div className={styles['pricing__finance-badge']}>
-              <Calendar size={12} />
-              <span>12 Cuotas Mensuales</span>
-            </div>
-
-            <div>
-              <p className={`${styles['pricing__plan-name']} ${styles['pricing__plan-name--financed']}`}>
-                Promo 3: Web Modular Financiada
-              </p>
-              <p className={styles['pricing__plan-desc']}>
-                Toda la potencia de la Promo 1 con la máxima comodidad de pago en 12 cuotas mensuales.
-              </p>
-            </div>
-
-            <div className={styles['pricing__price-block']}>
-              <p className={styles['pricing__first-payment-label']}>Forma de Pago Financiada</p>
-              <div className={styles['pricing__first-payment-amount']}>
-                <span className={styles['pricing__amount']}>12 cuotas de $50.000</span>
-              </div>
-              <p className={styles['pricing__period']}>ARS / mes · La 1ra cuota se abona al iniciar el proyecto</p>
-              <p className={styles['pricing__monthly-note']}>🚀 Módulos en un solo pago · Al 2° año: Stream + $50k mant.</p>
-            </div>
-
-            <ul className={styles['pricing__feature-list']}>
-              {PROMO3_FEATURES.map((f, i) => (
-                <li key={i} className={`${styles['pricing__feature-item']} ${f.highlight ? styles['pricing__feature-item--highlight'] : ''}`}>
-                  <CheckCircle2 size={16} className={styles['pricing__feature-icon']} />
-                  <span>{f.text}</span>
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href={`${WA_BASE}${WA_MSG_PROMO3}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${styles['pricing__cta']} ${styles['pricing__cta--financed']}`}
-            >
-              <Sparkles size={17} />
-              <span>Contratar Promo 3 (12x $50k)</span>
+              <span>Contratar Web Modular ($200.000)</span>
             </a>
           </article>
         </div>

@@ -4,36 +4,36 @@ import { createServiceRequest } from '../../services/db';
 import styles from './SignupForm.module.css';
 
 const PLAN_PRICES = {
-  mensual: {
-    id: 'mensual',
-    name: 'Plan Mensual: Stream + App PWA ($15.000 / mes)',
-    badge: 'Abono Mensual',
+  basico: {
+    id: 'basico',
+    name: 'Plan Básico Streaming ($10.000 / mes · 1er mes GRATIS)',
+    badge: '1er Mes Gratis',
+    price: 10000,
+    priceLabel: '1er mes GRATIS · Desde Mes 2: $10.000 ARS / mes',
+    allowsModules: false,
+  },
+  pro: {
+    id: 'pro',
+    name: 'Plan Pro Streaming ($15.000 / mes · AutoDJ + Repro Avanzado)',
+    badge: 'Plan Pro',
     price: 15000,
-    priceLabel: '$15.000 ARS / mes · App Web PWA instalable en cualquier dispositivo',
+    priceLabel: '$15.000 ARS / mes · AutoDJ 24/7 + Reproductor Avanzado PWA',
+    allowsModules: false,
+  },
+  anual: {
+    id: 'anual',
+    name: 'Promo Anual Plan Pro ($100.000 Contado · 2 meses gratis)',
+    badge: 'Anual',
+    price: 100000,
+    priceLabel: '$100.000 ARS (1 año completo de Plan Pro · 2 meses gratis)',
     allowsModules: false,
   },
   promo1: {
     id: 'promo1',
-    name: 'Promo 1: Web Modular Personalizada ($200.000 Contado)',
+    name: 'Promo Web Modular Personalizada ($200.000 Contado)',
     badge: 'Contado',
     price: 200000,
     priceLabel: '$200.000 ARS (Se abona 70% al iniciar y el resto al finalizar)',
-    allowsModules: true,
-  },
-  promo2: {
-    id: 'promo2',
-    name: 'Promo 2: Web Básico + PWA (Contado)',
-    badge: 'Contado',
-    price: 170000,
-    priceLabel: '$170.000 ARS (Pago único contado · 1 año stream)',
-    allowsModules: false,
-  },
-  promo3: {
-    id: 'promo3',
-    name: 'Promo 3: Web Modular Financiada (12 Cuotas)',
-    badge: '12 Cuotas',
-    price: 50000,
-    priceLabel: '12 cuotas de $50.000 ARS (1ra cuota: $50.000)',
     allowsModules: true,
   },
 };
@@ -396,16 +396,48 @@ export default function SignupForm() {
               <div className={styles['signup__plan-option']}>
                 <input
                   type="radio"
-                  id="plan-mensual"
+                  id="plan-basico"
                   name="plan"
-                  value="mensual"
+                  value="basico"
                   className={styles['signup__plan-input']}
-                  checked={form.plan === 'mensual'}
+                  checked={form.plan === 'basico' || form.plan === 'mensual'}
                   onChange={handleChange}
                 />
-                <label htmlFor="plan-mensual" className={`${styles['signup__plan-label']} ${styles['signup__plan-label--monthly']}`}>
-                  <span className={styles['signup__plan-name']}>Plan Mensual PWA 📱</span>
-                  <span className={styles['signup__plan-price']}>$15.000 ARS / mes · App Web PWA instalable en cualquier dispositivo</span>
+                <label htmlFor="plan-basico" className={`${styles['signup__plan-label']} ${styles['signup__plan-label--monthly']}`}>
+                  <span className={styles['signup__plan-name']}>Plan Básico Streaming 🔥</span>
+                  <span className={styles['signup__plan-price']}>1er mes GRATIS · Desde Mes 2: $10.000 ARS / mes</span>
+                </label>
+              </div>
+
+              <div className={styles['signup__plan-option']}>
+                <input
+                  type="radio"
+                  id="plan-pro"
+                  name="plan"
+                  value="pro"
+                  className={styles['signup__plan-input']}
+                  checked={form.plan === 'pro'}
+                  onChange={handleChange}
+                />
+                <label htmlFor="plan-pro" className={styles['signup__plan-label']}>
+                  <span className={styles['signup__plan-name']}>Plan Pro (AutoDJ + Repro Avanzado) 📱</span>
+                  <span className={styles['signup__plan-price']}>$15.000 ARS / mes · AutoDJ 24/7 + Reproductor Avanzado PWA</span>
+                </label>
+              </div>
+
+              <div className={styles['signup__plan-option']}>
+                <input
+                  type="radio"
+                  id="plan-anual"
+                  name="plan"
+                  value="anual"
+                  className={styles['signup__plan-input']}
+                  checked={form.plan === 'anual' || form.plan === 'promo2'}
+                  onChange={handleChange}
+                />
+                <label htmlFor="plan-anual" className={`${styles['signup__plan-label']} ${styles['signup__plan-label--pro']}`}>
+                  <span className={styles['signup__plan-name']}>Promo Anual (Plan Pro) ⭐</span>
+                  <span className={styles['signup__plan-price']}>$100.000 ARS · Pago único anual (2 meses gratis)</span>
                 </label>
               </div>
 
@@ -420,40 +452,8 @@ export default function SignupForm() {
                   onChange={handleChange}
                 />
                 <label htmlFor="plan-promo1" className={`${styles['signup__plan-label']} ${styles['signup__plan-label--pro']}`}>
-                  <span className={styles['signup__plan-name']}>Promo 1: Web Modular ⭐</span>
-                  <span className={styles['signup__plan-price']}>$200.000 ARS · 70% al iniciar y el resto contra entrega con URL real</span>
-                </label>
-              </div>
-
-              <div className={styles['signup__plan-option']}>
-                <input
-                  type="radio"
-                  id="plan-promo2"
-                  name="plan"
-                  value="promo2"
-                  className={styles['signup__plan-input']}
-                  checked={form.plan === 'promo2'}
-                  onChange={handleChange}
-                />
-                <label htmlFor="plan-promo2" className={styles['signup__plan-label']}>
-                  <span className={styles['signup__plan-name']}>Promo 2: Web Básico</span>
-                  <span className={styles['signup__plan-price']}>$170.000 ARS · Contado (1 año stream)</span>
-                </label>
-              </div>
-
-              <div className={styles['signup__plan-option']}>
-                <input
-                  type="radio"
-                  id="plan-promo3"
-                  name="plan"
-                  value="promo3"
-                  className={styles['signup__plan-input']}
-                  checked={form.plan === 'promo3'}
-                  onChange={handleChange}
-                />
-                <label htmlFor="plan-promo3" className={`${styles['signup__plan-label']} ${styles['signup__plan-label--financed']}`}>
-                  <span className={styles['signup__plan-name']}>Promo 3: Financiada 📅</span>
-                  <span className={styles['signup__plan-price']}>12 cuotas fijas de $50.000 ARS</span>
+                  <span className={styles['signup__plan-name']}>Promo Web Modular Personalizada</span>
+                  <span className={styles['signup__plan-price']}>$200.000 ARS · 70% al iniciar y el resto contra entrega</span>
                 </label>
               </div>
             </div>
@@ -596,13 +596,13 @@ export default function SignupForm() {
               <div>
                 <p className={styles['signup__total-label']}>Total estimado — Primer Pago</p>
                 <p className={styles['signup__total-note']}>
-                  {form.plan === 'mensual'
-                    ? 'Plan Mensual PWA ($15.000 / mes · Sin permanencia obligatoria)'
-                    : form.plan === 'promo3'
-                    ? 'Promo 3 Financiada (1ra cuota de $50.000)'
-                    : form.plan === 'promo2'
-                    ? 'Promo 2: Web Básico Contado ($170.000)'
-                    : 'Promo 1: Web Modular ($200.000 · se abona 70% al iniciar y el resto al finalizar con URL real y streaming conectado)'}
+                  {form.plan === 'basico' || form.plan === 'mensual'
+                    ? 'Plan Básico ($10.000 / mes · 1er mes GRATIS)'
+                    : form.plan === 'pro'
+                    ? 'Plan Pro ($15.000 / mes · AutoDJ + Repro Avanzado)'
+                    : form.plan === 'anual' || form.plan === 'promo2'
+                    ? 'Promo Anual Plan Pro ($100.000 · 2 meses gratis)'
+                    : 'Promo Web Modular ($200.000 · 70% al iniciar y resto contra entrega)'}
                   {getSelectedModulesList().length > 0
                     ? ` + ${getSelectedModulesList().length} módulo(s) en 1 solo pago`
                     : ''}
