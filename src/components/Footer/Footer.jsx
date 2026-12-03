@@ -67,11 +67,11 @@ export default function Footer({ onOpenClientPortal }) {
           <ul className={styles['footer__social-list']}>
             <li>
               <a
-                href="https://wa.me/15558750145"
+                href="https://wa.me/5491166508379"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${styles['footer__social-link']} ${styles['footer__social-link--wa']}`}
-                aria-label="WhatsApp de KSM Servicios (+1 555-875-0145)"
+                aria-label="WhatsApp de KSM Servicios (+54 9 11 6650-8379)"
               >
                 <MessageCircle size={18} />
               </a>
@@ -126,12 +126,12 @@ export default function Footer({ onOpenClientPortal }) {
               <div className={styles['footer__contact-item']}>
                 <MessageCircle size={15} className={styles['footer__contact-icon']} />
                 <a
-                  href="https://wa.me/15558750145"
+                  href="https://wa.me/5491166508379"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles['footer__col-link']}
                 >
-                  +1 555-875-0145
+                  +54 9 11 6650-8379
                 </a>
               </div>
             </li>

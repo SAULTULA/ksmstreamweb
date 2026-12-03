@@ -84,7 +84,7 @@ const WA_MSG_MENSUAL = encodeURIComponent('Hola KSM Servicios! Quiero contratar 
 const WA_MSG_PROMO1 = encodeURIComponent('Hola KSM Servicios! Quiero contratar la Promo 1: Web Modular Personalizada ($200.000 ARS - 70% al iniciar y resto contra entrega con URL real). ¿Me pueden asesorar?');
 const WA_MSG_PROMO2 = encodeURIComponent('Hola KSM Servicios! Quiero contratar la Promo 2: Web Básico + PWA al Contado ($170.000 ARS). ¿Me pueden asesorar?');
 const WA_MSG_PROMO3 = encodeURIComponent('Hola KSM Servicios! Quiero contratar la Promo 3: Web Modular Financiada en 12 cuotas de $50.000 ARS. ¿Me pueden asesorar?');
-const WA_BASE = 'https://wa.me/15558750145?text=';
+const WA_BASE = 'https://wa.me/5491166508379?text=';
 
 export default function Pricing() {
   return (

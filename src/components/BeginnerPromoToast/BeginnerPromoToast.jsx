@@ -5,7 +5,7 @@ import styles from './BeginnerPromoToast.module.css';
 const WA_MESSAGE = encodeURIComponent(
   'Hola KSM Servicios! Vi la promo para principiantes / novatos. Me gustaría conocer la opción a mi medida con precio promocional.'
 );
-const WA_LINK = `https://wa.me/15558750145?text=${WA_MESSAGE}`;
+const WA_LINK = `https://wa.me/5491166508379?text=${WA_MESSAGE}`;
 
 // Tiempos en milisegundos
 const INITIAL_DELAY_MS = 5000;   // Primera aparición: 5 segundos tras cargar
