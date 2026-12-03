@@ -284,10 +284,10 @@ export default function Pricing() {
               <span>Web Modular — Personalizá tu Radio</span>
             </div>
             <h3 className={styles['pricing__modules-title']}>
-              Módulos Opcionales Disponibles (Promos 1 y 3)
+              Módulos Opcionales (Exclusivos para Promo Web Modular $200.000)
             </h3>
             <p className={styles['pricing__modules-desc']}>
-              Los módulos opcionales se abonan en <strong>1 solo pago al contratar</strong> (en Promo 3 no se financian en cuotas):
+              Disponibles únicamente sumando la <strong>Promo Web Modular ($200.000 — 1 año de streaming + web avanzada)</strong>. Se abonan en <strong>1 solo pago al contratar</strong>:
             </p>
           </div>
 
@@ -301,12 +301,8 @@ export default function Pricing() {
                 <p className={styles['pricing__module-text']}>{m.desc}</p>
                 <div className={styles['pricing__module-pricing']}>
                   <div className={styles['pricing__module-price-item']}>
-                    <span className={styles['pricing__module-price-label']}>Con Promo 1 (Contado):</span>
+                    <span className={styles['pricing__module-price-label']}>Con Promo Web Modular ($200.000):</span>
                     <strong className={styles['pricing__module-price-val']}>{m.promo1}</strong>
-                  </div>
-                  <div className={styles['pricing__module-price-item']}>
-                    <span className={styles['pricing__module-price-label']}>Con Promo 3 (1 solo pago):</span>
-                    <strong className={styles['pricing__module-price-val']}>{m.promo3}</strong>
                   </div>
                 </div>
               </div>
