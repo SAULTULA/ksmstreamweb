@@ -22,7 +22,7 @@ export default function Summary() {
             <span className={styles['summary__title-gradient']}>primer día?</span>
           </h2>
           <p className={styles['summary__subtitle']}>
-            Todas las promociones incluyen 1 año de streaming (pagás 10 meses y te llevás 2 meses GRATIS) + desarrollo web y hosting.
+            Elegí entre el Plan Básico (1er mes GRATIS), Plan Pro con AutoDJ y App PWA, o la Promo Anual con 2 meses gratis.
           </p>
         </div>
 

@@ -24,7 +24,7 @@ export default function Hero() {
           </p>
 
           <div className={styles['hero__actions']}>
-            <a href="#planes" className={`${styles['hero__btn']} ${styles['hero__btn--primary']}`}>
+            <a href="#comparativa" className={`${styles['hero__btn']} ${styles['hero__btn--primary']}`}>
               <span>Ver Planes y Precios</span>
               <ArrowRight size={18} />
             </a>

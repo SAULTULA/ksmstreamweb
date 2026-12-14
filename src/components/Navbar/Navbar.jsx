@@ -28,10 +28,7 @@ export default function Navbar({ onOpenAdmin, onOpenClientPortal }) {
         <nav className={styles['navbar__nav']}>
           <ul className={styles['navbar__list']}>
             <li className={styles['navbar__item']}>
-              <a href="#planes" className={styles['navbar__link']}>Planes y Precios</a>
-            </li>
-            <li className={styles['navbar__item']}>
-              <a href="#comparativa" className={styles['navbar__link']}>Comparativa</a>
+              <a href="#comparativa" className={styles['navbar__link']}>Planes y Precios</a>
             </li>
             <li className={styles['navbar__item']}>
               <a href="#app-android" className={styles['navbar__link']}>App Android</a>

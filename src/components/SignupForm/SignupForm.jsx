@@ -28,14 +28,6 @@ const PLAN_PRICES = {
     priceLabel: '$100.000 ARS (1 año completo de Plan Pro · 2 meses gratis)',
     allowsModules: false,
   },
-  promo1: {
-    id: 'promo1',
-    name: 'Promo Web Modular Personalizada ($200.000 Contado)',
-    badge: 'Contado',
-    price: 200000,
-    priceLabel: '$200.000 ARS (Se abona 70% al iniciar y el resto al finalizar)',
-    allowsModules: true,
-  },
 };
 
 const MODULE_PRICES = {
@@ -69,7 +61,7 @@ export default function SignupForm() {
     email: '',
     ciudad: '',
     dominio: '',
-    plan: 'promo1',
+    plan: 'basico',
     moduloContador: false,
     moduloPublicidad: false,
     moduloFeeds: false,
@@ -90,7 +82,7 @@ export default function SignupForm() {
   };
 
   const calculateNumericTotal = () => {
-    const selectedPlan = PLAN_PRICES[form.plan] || PLAN_PRICES.promo1;
+    const selectedPlan = PLAN_PRICES[form.plan] || PLAN_PRICES.basico;
     let total = selectedPlan.price;
 
     if (selectedPlan.allowsModules) {
@@ -440,22 +432,6 @@ export default function SignupForm() {
                   <span className={styles['signup__plan-price']}>$100.000 ARS · Pago único anual (2 meses gratis)</span>
                 </label>
               </div>
-
-              <div className={styles['signup__plan-option']}>
-                <input
-                  type="radio"
-                  id="plan-promo1"
-                  name="plan"
-                  value="promo1"
-                  className={styles['signup__plan-input']}
-                  checked={form.plan === 'promo1'}
-                  onChange={handleChange}
-                />
-                <label htmlFor="plan-promo1" className={`${styles['signup__plan-label']} ${styles['signup__plan-label--pro']}`}>
-                  <span className={styles['signup__plan-name']}>Promo Web Modular Personalizada</span>
-                  <span className={styles['signup__plan-price']}>$200.000 ARS · 70% al iniciar y el resto contra entrega</span>
-                </label>
-              </div>
             </div>
 
             {/* --- Módulos Opcionales Web Modular (si aplica) --- */}
@@ -600,12 +576,7 @@ export default function SignupForm() {
                     ? 'Plan Básico ($10.000 / mes · 1er mes GRATIS)'
                     : form.plan === 'pro'
                     ? 'Plan Pro ($15.000 / mes · AutoDJ + Repro Avanzado)'
-                    : form.plan === 'anual' || form.plan === 'promo2'
-                    ? 'Promo Anual Plan Pro ($100.000 · 2 meses gratis)'
-                    : 'Promo Web Modular ($200.000 · 70% al iniciar y resto contra entrega)'}
-                  {getSelectedModulesList().length > 0
-                    ? ` + ${getSelectedModulesList().length} módulo(s) en 1 solo pago`
-                    : ''}
+                    : 'Promo Anual Plan Pro ($100.000 · 2 meses gratis)'}
                   {form.android === 'si' && form.androidFinanciacion === 'unico' ? ' + App Android ($100.000)' : ''}
                 </p>
               </div>
