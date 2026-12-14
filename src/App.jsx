@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
-import Features from './components/Features/Features';
 import Pricing from './components/Pricing/Pricing';
 import Summary from './components/Summary/Summary';
 import AndroidSection from './components/AndroidSection/AndroidSection';
@@ -112,7 +111,6 @@ export default function App() {
       />
       <main>
         <Hero onOpenClientPortal={() => handleOpenClientPortal()} />
-        <Features />
         <Pricing />
         <Summary />
         <AndroidSection />

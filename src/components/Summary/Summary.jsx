@@ -1,6 +1,12 @@
 import React from 'react';
-import { DollarSign, Star, Calendar, Smartphone } from 'lucide-react';
+import { DollarSign, Star, Smartphone, MessageCircle } from 'lucide-react';
 import styles from './Summary.module.css';
+
+const WA_BASE = 'https://wa.me/5491166508379?text=';
+const WA_MSG_BASICO = encodeURIComponent('Hola KSM Servicios! Quiero contratar el Plan Básico ($10.000/mes con 1er mes GRATIS).');
+const WA_MSG_PRO = encodeURIComponent('Hola KSM Servicios! Quiero contratar el Plan Pro ($15.000/mes con AutoDJ y Reproductor Avanzado).');
+const WA_MSG_ANUAL = encodeURIComponent('Hola KSM Servicios! Quiero contratar la Promo Anual ($100.000 ARS - Plan Pro con 2 meses gratis).');
+const WA_MSG_ANDROID = encodeURIComponent('Hola KSM Servicios! Quiero sumar el Aditamento App Android (+$100.000 ARS).');
 
 export default function Summary() {
   return (
@@ -53,6 +59,15 @@ export default function Summary() {
                 </li>
               ))}
             </ul>
+            <a
+              href={`${WA_BASE}${WA_MSG_BASICO}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles['summary__cta']} ${styles['summary__cta--monthly']}`}
+            >
+              <MessageCircle size={16} />
+              <span>Contratar</span>
+            </a>
           </div>
 
           {/* Plan Pro $15.000 */}
@@ -85,6 +100,15 @@ export default function Summary() {
                 </li>
               ))}
             </ul>
+            <a
+              href={`${WA_BASE}${WA_MSG_PRO}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles['summary__cta']} ${styles['summary__cta--basic']}`}
+            >
+              <MessageCircle size={16} />
+              <span>Contratar</span>
+            </a>
           </div>
 
           {/* Promo Anual $100.000 */}
@@ -116,6 +140,15 @@ export default function Summary() {
                 </li>
               ))}
             </ul>
+            <a
+              href={`${WA_BASE}${WA_MSG_ANUAL}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles['summary__cta']} ${styles['summary__cta--pro']}`}
+            >
+              <MessageCircle size={16} />
+              <span>Contratar</span>
+            </a>
           </div>
 
           {/* Aditamento Opcional: App Android */}
@@ -148,6 +181,15 @@ export default function Summary() {
                 </li>
               ))}
             </ul>
+            <a
+              href={`${WA_BASE}${WA_MSG_ANDROID}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles['summary__cta']} ${styles['summary__cta--highlight']}`}
+            >
+              <MessageCircle size={16} />
+              <span>Contratar</span>
+            </a>
           </div>
         </div>
       </div>

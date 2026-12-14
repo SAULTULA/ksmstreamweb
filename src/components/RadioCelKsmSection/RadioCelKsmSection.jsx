@@ -13,7 +13,7 @@ const simplifiedFeatures = [
 ];
 
 const WA_MSG = encodeURIComponent(
-  'Hola KSM Servicios! Quiero consultar por la app RadioCelKSM (Versión Simplificada - USD 25 / $30.000 ARS) para emitir radio desde el celular.'
+  'Hola KSM Servicios! Quiero consultar por la app RadioCelKSM (Versión Simplificada - USD 13 / $22.000 ARS) para emitir radio desde el celular.'
 );
 
 export default function RadioCelKsmSection() {
@@ -83,8 +83,8 @@ export default function RadioCelKsmSection() {
                 </span>
               </div>
               <div className={styles['radiocel__prices']}>
-                <span className={styles['radiocel__price-usd']}>USD 25</span>
-                <span className={styles['radiocel__price-ars']}>$30.000 ARS</span>
+                <span className={styles['radiocel__price-usd']}>USD 13</span>
+                <span className={styles['radiocel__price-ars']}>$22.000 ARS</span>
               </div>
             </div>
 
@@ -115,7 +115,7 @@ export default function RadioCelKsmSection() {
               className={styles['radiocel__cta']}
             >
               <MessageCircle size={18} />
-              <span>Solicitar Licencia (USD 25 / $30.000 ARS)</span>
+              <span>Solicitar Licencia (USD 13 / $22.000 ARS)</span>
             </a>
 
             <a

@@ -257,6 +257,47 @@
   background: #bf5af2;
 }
 
+.summary__cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.78rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+.summary__cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.summary__cta--monthly {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+}
+
+.summary__cta--basic {
+  background: linear-gradient(135deg, #06b6d4, #0284c7);
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.28);
+}
+
+.summary__cta--pro {
+  background: linear-gradient(135deg, #0a84ff, #2563eb);
+  box-shadow: 0 8px 20px rgba(10, 132, 255, 0.3);
+}
+
+.summary__cta--highlight {
+  background: linear-gradient(135deg, #30d158, #06b6d4);
+  box-shadow: 0 8px 20px rgba(48, 209, 88, 0.28);
+}
+
 @media (max-width: 1200px) {
   .summary__grid {
     grid-template-columns: repeat(2, 1fr);

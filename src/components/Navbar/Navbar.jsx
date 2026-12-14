@@ -28,9 +28,6 @@ export default function Navbar({ onOpenAdmin, onOpenClientPortal }) {
         <nav className={styles['navbar__nav']}>
           <ul className={styles['navbar__list']}>
             <li className={styles['navbar__item']}>
-              <a href="#caracteristicas" className={styles['navbar__link']}>Características</a>
-            </li>
-            <li className={styles['navbar__item']}>
               <a href="#planes" className={styles['navbar__link']}>Planes y Precios</a>
             </li>
             <li className={styles['navbar__item']}>
